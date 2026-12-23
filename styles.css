@@ -3,7 +3,7 @@
     color: #25352e;
     background: #eef1ea;
     line-height: 1.5;
-    --green: #294a38;
+    --green: #41471f;
     --muted: #637168;
     --border: #cbd3c9
 }
@@ -262,7 +262,7 @@ button:disabled {
     display: block;
     text-align: left;
     background: white;
-    color: #25352e;
+    color: #41471f;
     border-bottom: 1px solid var(--border);
     border-radius: 0;
     width: 100%;
