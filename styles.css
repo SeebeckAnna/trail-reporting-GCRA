@@ -329,6 +329,7 @@ footer {
     main {
         margin-top: 16px
     }
+}
 header {
     display: flex;
     align-items: center;
@@ -340,5 +341,4 @@ header {
     width: 100px;
     height: auto;
     flex-shrink: 0;
-}
 }
