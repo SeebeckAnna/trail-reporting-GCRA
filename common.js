@@ -1,0 +1,6 @@
+function el(id){return document.getElementById(id)}
+function createClient(persist){return window.supabase.createClient(CONFIG.url,CONFIG.key,{auth:{persistSession:persist,autoRefreshToken:persist,detectSessionInUrl:false}})}
+function createMap(id){const map=L.map(id).setView(CONFIG.center,CONFIG.zoom);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);return map}
+async function loadTrails(map,fit=true){try{const r=await fetch('trails.geojson');if(!r.ok)return;const data=await r.json();const layer=L.geoJSON(data,{style:{color:'#386e50',weight:4},onEachFeature:(f,l)=>{if(f.properties?.name){const name=document.createElement('span');name.textContent=f.properties.name;l.bindTooltip(name)}}}).addTo(map);if(fit&&layer.getBounds().isValid())map.fitBounds(layer.getBounds(),{padding:[20,20]});return layer}catch(e){console.warn('Trail layer unavailable',e)}}
+function msg(id,text,kind=''){const n=el(id);n.textContent=text;n.className='status '+kind}
+function localTime(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
